@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A refined placement prediction dashboard powered by a trained logistic regression model." />
+    <title>Placement Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Placement Predictor home">
+          <span class="brand-mark">P</span>
+          <span>placement<span class="brand-dot"> predictor.</span></span>
+        </a>
+        <div class="model-pill"><span class="status-dot"></span>Logistic model online</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span>Placement intelligence</div>
+          <h1>See where your<br /><em>potential</em> is headed.</h1>
+          <p class="hero-copy">A focused read on placement probability, using the relationship between your CGPA and IQ from the trained model.</p>
+        </section>
+
+        <section class="workspace" aria-label="Placement predictor">
+          <form id="predict-form" class="input-card">
+            <div class="card-heading">
+              <div>
+                <span class="section-kicker">Your profile</span>
+                <h2>Enter two signals</h2>
+              </div>
+              <span class="step-count">01 <span>/ 02</span></span>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="cgpa">Academic score <span>CGPA</span></label>
+                <output id="cgpa-output" for="cgpa">7.0</output>
+              </div>
+              <input id="cgpa" name="cgpa" type="range" min="3" max="10" step="0.1" value="7.0" />
+              <div class="range-notes"><span>3.0</span><span>10.0</span></div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="iq">Aptitude score <span>IQ</span></label>
+                <output id="iq-output" for="iq">120</output>
+              </div>
+              <input id="iq" name="iq" type="range" min="37" max="233" step="1" value="120" />
+              <div class="range-notes"><span>37</span><span>233</span></div>
+            </div>
+
+            <button class="predict-button" type="submit">
+              <span>Run prediction</span>
+              <span class="button-arrow">↗</span>
+            </button>
+            <p class="privacy-note"><span class="lock-icon">⌁</span> Your inputs stay in this browser.</p>
+          </form>
+
+          <aside id="result-card" class="result-card" aria-live="polite">
+            <div class="result-topline"><span class="section-kicker light">Model readout</span><span class="result-index">02</span></div>
+            <div class="result-content">
+              <div class="result-icon" id="result-icon">✦</div>
+              <p class="result-label" id="result-label">Estimated outcome</p>
+              <h2 id="result-title">Ready when<br />you are.</h2>
+              <p class="result-copy" id="result-copy">Move the sliders to reflect your profile, then run the model to see your estimated placement outlook.</p>
+              <div class="probability-wrap">
+                <div class="probability-meta"><span>Probability</span><strong id="probability-value">—</strong></div>
+                <div class="probability-track"><div id="probability-bar" class="probability-bar"></div></div>
+              </div>
+            </div>
+            <div class="result-footer"><span>Placement Predictor v1.0</span><span id="model-note">Awaiting input</span></div>
+          </aside>
+        </section>
+
+        <section class="method-strip">
+          <div><span class="method-number">01</span><span>Two inputs</span></div>
+          <div><span class="method-number">02</span><span>One trained model</span></div>
+          <div><span class="method-number">03</span><span>A clearer next step</span></div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Built for thoughtful decisions.</span><span>Placement Prediction · 2026</span></footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
