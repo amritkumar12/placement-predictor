@@ -1,4 +1,4 @@
-# Signal — Placement Prediction
+# Placement Predictor
 
 A small, dependency-free local website for the placement model in `model.pkl`.
 
